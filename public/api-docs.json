@@ -1,0 +1,188 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "API REST",
+        "version": "1.0"
+    },
+    "paths": {
+        "/api/v1/comptes": {
+            "get": {
+                "summary": "Liste de tous les comptes",
+                "description": "Retourne une liste paginée de comptes avec options de filtrage et tri",
+                "operationId": "App\\Http\\Controllers\\Api\\V1\\CompteController::index",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Numéro de page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Nombre d'éléments par page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "Filtrer par type de compte",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "statut",
+                        "in": "query",
+                        "description": "Filtrer par statut",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Recherche par numéro de compte ou titulaire",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des comptes",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "description": "Liste de tous les comptes avec filtres, tri et pagination\n\nGET /api/v1/comptes",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        },
+                                        "current_page": {
+                                            "description": "Liste de tous les comptes avec filtres, tri et pagination\n\nGET /api/v1/comptes",
+                                            "type": "integer"
+                                        },
+                                        "per_page": {
+                                            "description": "Liste de tous les comptes avec filtres, tri et pagination\n\nGET /api/v1/comptes",
+                                            "type": "integer"
+                                        },
+                                        "total": {
+                                            "description": "Liste de tous les comptes avec filtres, tri et pagination\n\nGET /api/v1/comptes",
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        },
+        "/api/v1/clients": {
+            "get": {
+                "summary": "Liste de tous les utilisateurs",
+                "description": "Retourne une liste paginée d'utilisateurs avec options de filtrage et tri",
+                "operationId": "App\\Http\\Controllers\\Api\\V1\\UserController::index",
+                "parameters": [
+                    {
+                        "name": "page",
+                        "in": "query",
+                        "description": "Numéro de page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 1
+                        }
+                    },
+                    {
+                        "name": "limit",
+                        "in": "query",
+                        "description": "Nombre d'éléments par page",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "default": 10
+                        }
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "Filtrer par type d'utilisateur",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "Recherche par nom, email ou NCI",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Liste des utilisateurs",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "data": {
+                                            "description": "Liste de tous les utilisateurs avec filtres et pagination\nGET /api/v1/clients",
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object"
+                                            }
+                                        },
+                                        "current_page": {
+                                            "description": "Liste de tous les utilisateurs avec filtres et pagination\nGET /api/v1/clients",
+                                            "type": "integer"
+                                        },
+                                        "per_page": {
+                                            "description": "Liste de tous les utilisateurs avec filtres et pagination\nGET /api/v1/clients",
+                                            "type": "integer"
+                                        },
+                                        "total": {
+                                            "description": "Liste de tous les utilisateurs avec filtres et pagination\nGET /api/v1/clients",
+                                            "type": "integer"
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    }
+                },
+                "security": [
+                    {
+                        "sanctum": []
+                    }
+                ]
+            }
+        }
+    }
+}
